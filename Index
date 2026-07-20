@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Game Tebak Kode Morse</title>
+
+<style>
+body{
+    font-family:Arial,sans-serif;
+    background:#4CAF50;
+    text-align:center;
+    color:white;
+}
+
+.container{
+    width:600px;
+    margin:auto;
+    background:white;
+    color:black;
+    padding:30px;
+    margin-top:40px;
+    border-radius:15px;
+    box-shadow:0px 5px 15px rgba(0,0,0,.3);
+}
+
+#morse{
+    font-size:40px;
+    font-weight:bold;
+    margin:30px;
+}
+
+button{
+    width:120px;
+    padding:12px;
+    margin:10px;
+    font-size:20px;
+    cursor:pointer;
+    border:none;
+    border-radius:10px;
+    background:#2196F3;
+    color:white;
+}
+
+button:hover{
+    background:#0b7dda;
+}
+
+#score{
+    font-size:24px;
+    margin-top:20px;
+}
+
+#hasil{
+    font-size:25px;
+    margin-top:20px;
+    font-weight:bold;
+}
+</style>
+
+</head>
+<body>
+
+<div class="container">
+
+<h1>🎯 Game Tebak Kode Morse</h1>
+
+<h3>Tebak huruf dari kode Morse berikut!</h3>
+
+<div id="morse"></div>
+
+<div id="pilihan"></div>
+
+<div id="hasil"></div>
+
+<div id="score">
+Skor : <span id="nilai">0</span>
+</div>
+
+</div>
+
+<script>
+
+const data = [
+{huruf:"A", morse:".-"},
+{huruf:"B", morse:"-..."},
+{huruf:"C", morse:"-.-."},
+{huruf:"D", morse:"-.."},
+{huruf:"E", morse:"."},
+{huruf:"F", morse:"..-."},
+{huruf:"G", morse:"--."},
+{huruf:"H", morse:"...."},
+{huruf:"I", morse:".."},
+{huruf:"J", morse:".---"},
+{huruf:"K", morse:"-.-"},
+{huruf:"L", morse:".-.."},
+{huruf:"M", morse:"--"},
+{huruf:"N", morse:"-."},
+{huruf:"O", morse:"---"},
+{huruf:"P", morse:".--."},
+{huruf:"Q", morse:"--.-"},
+{huruf:"R", morse:".-."},
+{huruf:"S", morse:"..."},
+{huruf:"T", morse:"-"},
+{huruf:"U", morse:"..-"},
+{huruf:"V", morse:"...-"},
+{huruf:"W", morse:".--"},
+{huruf:"X", morse:"-..-"},
+{huruf:"Y", morse:"-.--"},
+{huruf:"Z", morse:"--.."}
+];
+
+let soal;
+let skor=0;
+
+function acakSoal(){
+
+document.getElementById("hasil").innerHTML="";
+
+soal=data[Math.floor(Math.random()*data.length)];
+
+document.getElementById("morse").innerHTML=soal.morse;
+
+let pilihan=[soal.huruf];
+
+while(pilihan.length<4){
+
+let h=data[Math.floor(Math.random()*data.length)].huruf;
+
+if(!pilihan.includes(h)){
+pilihan.push(h);
+}
+
+}
+
+pilihan.sort(()=>Math.random()-0.5);
+
+let html="";
+
+pilihan.forEach(function(h){
+
+html+=`<button onclick="cek('${h}')">${h}</button>`;
+
+});
+
+document.getElementById("pilihan").innerHTML=html;
+
+}
+
+function cek(jawaban){
+
+if(jawaban==soal.huruf){
+
+document.getElementById("hasil").innerHTML="✅ Benar!";
+
+skor+=10;
+
+}else{
+
+document.getElementById("hasil").innerHTML=
+"❌ Salah! Jawaban yang benar adalah "+soal.huruf;
+
+}
+
+document.getElementById("nilai").innerHTML=skor;
+
+setTimeout(acakSoal,1500);
+
+}
+
+acakSoal();
+
+</script>
+
+</body>
+</html>
